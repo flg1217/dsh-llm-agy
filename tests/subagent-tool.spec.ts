@@ -92,23 +92,25 @@ describe('subagent_agy_ui:后台(continuable)分支', () => {
     const spec = startActivation.mock.calls[0]?.[0] as {
       provider: string
       label: string
-      request: { prompt: Array<{ type: string; text: string }>; agentOptions: { model: string }; parent: unknown }
-      signal: AbortSignal
       delivery: string
+      prompt: Array<{ type: string; text: string }>
+      agentOptions: { model: string }
+      parent: unknown
+      signal: AbortSignal
     }
     expect(spec.provider).toBe('spawn')
     expect(spec.label).toBe('做页面')
     expect(spec.delivery).toBe('parent')
-    expect(spec.request.prompt).toEqual([{ type: 'text', text: '实现登录页' }])
-    expect(spec.request.agentOptions.model).toBe('gemini-3.8-high')
-    expect(spec.request.parent).toEqual({ id: 'parent-agent' })
+    expect(spec.prompt).toEqual([{ type: 'text', text: '实现登录页' }])
+    expect(spec.agentOptions.model).toBe('gemini-3.8-high')
+    expect(spec.parent).toEqual({ id: 'parent-agent' })
   })
 
   it('model 参数覆盖插件默认模型(不改默认对象)', async () => {
     const { tool, startActivation } = setup()
     await tool?.execute?.({ description: 'x', prompt: 'y', model: 'gemini-3.8-flash-high' }, exec())
-    const spec = startActivation.mock.calls[0]?.[0] as { request: { agentOptions: { model: string } } }
-    expect(spec.request.agentOptions.model).toBe('gemini-3.8-flash-high')
+    const spec = startActivation.mock.calls[0]?.[0] as { agentOptions: { model: string } }
+    expect(spec.agentOptions.model).toBe('gemini-3.8-flash-high')
   })
 
   it('exec.agent 缺失时明确报错(不静默降级)', async () => {

@@ -5,3 +5,7 @@ allowBuilds:
 
 # dsh 插件的 peer 由宿主提供,不从 registry 自动安装(避免遮蔽宿主)
 autoInstallPeers: false
+
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/dsh-client-ui-primitives@0.3.0-rc.4'
+  - '@deepseek-ai/dsh-client-ui-slots@0.3.0-rc.4'
